@@ -22,11 +22,18 @@ const Card = ({ resData, bgcolor }) => {
         <h4 className="text-sm text-gray-700 line-clamp-1">{resData.areaName}</h4>
 
         <div className="flex justify-between text-sm mt-1">
-          <span>⭐ {resData.avgRating}</span>
+                    <div className="flex justify-around text-yellow-500 text-sm mb-1">
+                        {Array.from({length:5}).map((_,i)=>(
+                            <span key={i}>{i<Math.floor(resData.avgRating)?"★":"☆"}</span>
+                        ))}
+                        <span className="ml-1 text-gray-500">({resData.avgRating})</span>
+                    </div>
+                    <span>{resData.costforTwoMessage}</span>
+                </div>
           <span>{resData.costforTwoMessage}</span>
         </div>
       </div>
-    </div>
+    
   );
 };
 
